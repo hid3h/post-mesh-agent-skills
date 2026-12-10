@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10（2）
+
+### Claudeのプラグインを `plugins/post-mesh/` に作り直した
+
+- ディレクトリの検証で、認証済みでない組織のプラグインにはスクリプト・`allowed-tools`・`CLAUDE.md`・APIキーを読むコードを入れられないと分かったため、CLI版のスキルを含まない形にした
+- `plugins/post-mesh/` に、MCPコネクタの設定（`plugin.json`）、MCPのツールで投稿する手順のスキル、README、LICENSE、アイコンを置いた
+- リポジトリ直下の `.claude-plugin/` を削除し、`.claude/CLAUDE.md` を `CLAUDE.md` に戻した
+
 ## 2026-12-10
 
 ### Claudeのプラグインとして使えるようにした

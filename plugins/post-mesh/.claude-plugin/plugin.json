@@ -2,7 +2,7 @@
   "name": "post-mesh",
   "displayName": "post mesh",
   "version": "1.0.0",
-  "description": "Schedule and publish to YouTube, TikTok, Instagram, X, Threads & Facebook from Claude. Bundles the post mesh MCP connector and a posting skill. Japanese-language SaaS.",
+  "description": "Schedule and publish to YouTube, TikTok, Instagram, X, Threads & Facebook from Claude. Bundles the post mesh MCP connector and a skill that guides safe posting. Japanese-language SaaS.",
   "author": {
     "name": "post mesh",
     "url": "https://post-mesh.com"
@@ -11,6 +11,7 @@
   "repository": "https://github.com/hid3h/post-mesh-agent-skills",
   "license": "MIT",
   "keywords": ["sns", "social-media", "scheduling", "youtube", "tiktok", "instagram", "x", "threads", "facebook"],
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://post-mesh.com/articles/claude-mcp-sns-posting",
   "privacyPolicyUrl": "https://post-mesh.com/privacy",
   "termsOfServiceUrl": "https://post-mesh.com/terms",
