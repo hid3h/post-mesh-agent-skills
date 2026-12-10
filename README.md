@@ -14,11 +14,11 @@ npx skills add hid3h/post-mesh-agent-skills
 
 特定のエージェントにだけ入れたいときは `-a` で指定します（例: `npx skills add hid3h/post-mesh-agent-skills -a claude-code`）。
 
-### Claude のプラグインとして入れる
+### Claude のプラグインとして使う
 
-このリポジトリは Claude のプラグインとしても使えます。プラグインには、このスキルと post mesh の MCP コネクタ（`https://post-mesh.com/api/mcp`）がまとめて入っています。MCP コネクタはOAuthでログインするので、APIキーの設定なしで投稿の作成・予約・一覧ができます。スキルの CLI（`scripts/post-mesh.js`）を使うときは、下の「セットアップ」のとおりAPIキーを設定します。
+このリポジトリは Claude のプラグインとしても使えます。プラグインには、このスキルと post mesh の MCP コネクタ（`https://post-mesh.com/api/mcp`）がまとめて入っています。Claude からは MCP コネクタを使うのがおすすめです。post mesh のアカウントでOAuthログインするので、APIキーを渡さずに投稿の作成・予約・一覧ができます。スキルの CLI（`scripts/post-mesh.js`）を使うときだけ、下の「セットアップ」のとおりAPIキーを設定します。
 
-Claude Code ではローカルに取得したリポジトリを指定して読み込めます:
+Claude Code でローカルに試すときは、取得したリポジトリを指定して起動します（その起動中だけ読み込まれます）:
 
 ```bash
 git clone https://github.com/hid3h/post-mesh-agent-skills.git
@@ -89,10 +89,23 @@ ln -s "$(pwd)/post-mesh-agent-skills/skills/post-mesh" ~/.claude/skills/post-mes
 
 ## 通信と保存するデータ
 
-- MCP コネクタは `https://post-mesh.com/api/mcp` にだけ接続します。認証は post mesh のOAuthです
-- CLI（`scripts/post-mesh.js`）は post mesh のAPI（`https://post-mesh.com/api/v1`）にだけリクエストを送ります。投稿する画像・動画は、APIが返すアップロード先へ送ります
-- APIキーは環境変数 `POST_MESH_API_KEY`、作業フォルダの `.post-mesh/config.json`、`~/.config/post-mesh/config.json`（`--global` のとき）の順に読みます。キーは post mesh のAPIにだけ送ります
-- 個人情報の扱いは [プライバシーポリシー](https://post-mesh.com/privacy) と [利用規約](https://post-mesh.com/terms) をご覧ください
+### MCP コネクタ
+
+- 接続先は `https://post-mesh.com/api/mcp` だけです。認証は post mesh のOAuth（`https://post-mesh.com/.well-known/oauth-protected-resource` などの認可・メタデータの取得を含む）です
+- 投稿の本文・メディア・予約日時などを post mesh に送り、連携アカウントや投稿の状態を受け取ります
+- post mesh は、ユーザーが選んだ SNS（YouTube、TikTok、Instagram、X、Threads、Facebook）に投稿を配信します
+
+### CLI（`scripts/post-mesh.js`）
+
+- リクエストは post mesh のAPI（`https://post-mesh.com/api/v1`）に送ります。APIキー、投稿の本文と設定、アップロードするファイルの名前・サイズ・種類を送り、連携アカウント、投稿の詳細、配信の状態を受け取ります
+- 画像・動画のファイル本体は、APIが返す署名付きURL（Google Cloud Storage、`https://storage.googleapis.com/`）に送ります。このリクエストにAPIキーは付けません
+- APIキーは、環境変数 `POST_MESH_API_KEY`、コマンドを実行したフォルダの `.post-mesh/config.json`、`~/.config/post-mesh/config.json` の順に探して、最初に見つかったものを使います。キーは post mesh のAPIにだけ送ります
+- `setup` はキーを平文のJSONで保存してから、キーが有効かを確かめます。保存先は、`--global` を付けると `~/.config/post-mesh/config.json`、付けないとコマンドを実行したフォルダの `.post-mesh/config.json` です。既存の設定は上書きし、キーが無効でもファイルは残ります。フォルダに保存するときは、そのフォルダに `.gitignore` があれば `.post-mesh/` を追記します。保存したファイルは自動では消えないので、不要になったら削除してください
+- 長い本文を投稿するとき、スキルの手順では一時ファイル `/tmp/post-data.json` に投稿内容を書き出します
+
+### post mesh 側での保存
+
+投稿内容やメディアは、post mesh のサービスを使っている間保存され、問い合わせで削除を依頼できます。詳しくは [プライバシーポリシー](https://post-mesh.com/privacy) と [利用規約](https://post-mesh.com/terms) をご覧ください。
 
 ## リンク
 
