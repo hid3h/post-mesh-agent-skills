@@ -16,13 +16,13 @@ npx skills add hid3h/post-mesh-agent-skills
 
 ### Claude のプラグインとして使う
 
-このリポジトリは Claude のプラグインとしても使えます。プラグインには、このスキルと post mesh の MCP コネクタ（`https://post-mesh.com/api/mcp`）がまとめて入っています。Claude からは MCP コネクタを使うのがおすすめです。post mesh のアカウントでOAuthログインするので、APIキーを渡さずに投稿の作成・予約・一覧ができます。スキルの CLI（`scripts/post-mesh.js`）を使うときだけ、下の「セットアップ」のとおりAPIキーを設定します。
+Claude 向けには、`plugins/post-mesh/` にプラグインがあります。post mesh の MCP コネクタ（`https://post-mesh.com/api/mcp`）と、MCP のツールで投稿する手順のスキルが入っています。OAuthでログインするので、APIキーは要りません。このリポジトリ直下のスキル（CLI版）とは別物で、プラグインには CLI（`scripts/post-mesh.js`）は入っていません。詳しくは [plugins/post-mesh/README.md](plugins/post-mesh/README.md) をご覧ください。
 
-Claude Code でローカルに試すときは、取得したリポジトリを指定して起動します（その起動中だけ読み込まれます）:
+Claude Code でローカルに試すときは、プラグインのフォルダを指定して起動します（その起動中だけ読み込まれます）:
 
 ```bash
 git clone https://github.com/hid3h/post-mesh-agent-skills.git
-claude --plugin-dir ./post-mesh-agent-skills
+claude --plugin-dir ./post-mesh-agent-skills/plugins/post-mesh
 ```
 
 ### 手動インストール
@@ -89,11 +89,7 @@ ln -s "$(pwd)/post-mesh-agent-skills/skills/post-mesh" ~/.claude/skills/post-mes
 
 ## 通信と保存するデータ
 
-### MCP コネクタ
-
-- 接続先は `https://post-mesh.com/api/mcp` だけです。認証は post mesh のOAuth（`https://post-mesh.com/.well-known/oauth-protected-resource` などの認可・メタデータの取得を含む）です
-- 投稿の本文・メディア・予約日時などを post mesh に送り、連携アカウントや投稿の状態を受け取ります
-- post mesh は、ユーザーが選んだ SNS（YouTube、TikTok、Instagram、X、Threads、Facebook）に投稿を配信します
+プラグイン（MCP コネクタ）の通信とデータは [plugins/post-mesh/README.md](plugins/post-mesh/README.md) に書いています。ここでは CLI 版のスキルについて書きます。
 
 ### CLI（`scripts/post-mesh.js`）
 
