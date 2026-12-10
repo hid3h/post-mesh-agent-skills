@@ -20,6 +20,7 @@ plugins/post-mesh/    ← Claudeプラグイン（ディレクトリに申請す
 
 - 認証済み（Verified）でない組織は、ディレクトリにスクリプト・`allowed-tools`・`CLAUDE.md`・認証情報を読むコードを入れられない。プラグインのフォルダには Markdown・JSON・画像・LICENSE だけを置く
 - CLI版のスキル（`skills/post-mesh/`）をプラグインに入れない。プラグインのスキルはMCPのツールを使う
+- プラグインのスキルの本文に、URL・ドメイン・メールアドレス・コマンド（インストール手順、シェルのコマンド、`npm` などの名前）を書かない。ディレクトリの自動チェック（Directory policy）は単語で判定し、1.0.0はスキルの中のURLとドメインで差し戻された（2026-12-11）。URLを書けるのは、プラグイン直下のREADME・LICENSEと、`plugin.json` のリンク用の項目だけ
 - MCPのツールが変わったら、`plugins/post-mesh/skills/post-mesh/SKILL.md` も合わせる
 - リリースするときは `plugin.json` の `version` を上げること（上げないと既存ユーザーに更新が届かない）
 - 変更後は `claude plugin validate plugins/post-mesh` を通すこと（`icon` や `documentationUrl` などディレクトリ掲載用の項目の警告は想定どおり）
