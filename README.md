@@ -14,6 +14,17 @@ npx skills add hid3h/post-mesh-agent-skills
 
 特定のエージェントにだけ入れたいときは `-a` で指定します（例: `npx skills add hid3h/post-mesh-agent-skills -a claude-code`）。
 
+### Claude のプラグインとして入れる
+
+このリポジトリは Claude のプラグインとしても使えます。プラグインには、このスキルと post mesh の MCP コネクタ（`https://post-mesh.com/api/mcp`）がまとめて入っています。MCP コネクタはOAuthでログインするので、APIキーの設定なしで投稿の作成・予約・一覧ができます。スキルの CLI（`scripts/post-mesh.js`）を使うときは、下の「セットアップ」のとおりAPIキーを設定します。
+
+Claude Code ではローカルに取得したリポジトリを指定して読み込めます:
+
+```bash
+git clone https://github.com/hid3h/post-mesh-agent-skills.git
+claude --plugin-dir ./post-mesh-agent-skills
+```
+
 ### 手動インストール
 
 リポジトリを取得し、エージェントに手順書とCLIを参照させます（例: `skills/post-mesh/SKILL.md` を読ませ、`skills/post-mesh/scripts/post-mesh.js` を実行させる）:
@@ -75,6 +86,13 @@ ln -s "$(pwd)/post-mesh-agent-skills/skills/post-mesh" ~/.claude/skills/post-mes
 
 - Node.js 18以上
 - シェルコマンドを実行できるAIエージェント（[Claude Code](https://claude.ai/claude-code)、Codex、openclaw、Hermes Agent など）。スキル形式に未対応のエージェントでも `scripts/post-mesh.js` を直接呼び出せます。
+
+## 通信と保存するデータ
+
+- MCP コネクタは `https://post-mesh.com/api/mcp` にだけ接続します。認証は post mesh のOAuthです
+- CLI（`scripts/post-mesh.js`）は post mesh のAPI（`https://post-mesh.com/api/v1`）にだけリクエストを送ります。投稿する画像・動画は、APIが返すアップロード先へ送ります
+- APIキーは環境変数 `POST_MESH_API_KEY`、作業フォルダの `.post-mesh/config.json`、`~/.config/post-mesh/config.json`（`--global` のとき）の順に読みます。キーは post mesh のAPIにだけ送ります
+- 個人情報の扱いは [プライバシーポリシー](https://post-mesh.com/privacy) と [利用規約](https://post-mesh.com/terms) をご覧ください
 
 ## リンク
 
