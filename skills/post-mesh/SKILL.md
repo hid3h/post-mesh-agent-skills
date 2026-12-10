@@ -5,7 +5,7 @@ description: >
   投稿を作成・予約・管理する。SNSへの投稿、予約投稿、マルチプラットフォーム同時投稿、
   「post mesh」、クロスポスト、同時投稿などのキーワードが含まれる場合にこのスキルを使用する。
   テキスト投稿、画像投稿、動画投稿、メディアアップロード、予約投稿、投稿ステータス確認に対応。
-last-updated: 2026-11-15
+last-updated: 2026-12-10
 allowed-tools: Bash(./scripts/post-mesh.js:*)
 ---
 
@@ -41,8 +41,8 @@ post meshは投稿を下書きとして保存できる。ボディに `draft: tr
 上記の `last-updated` を確認し、30日以上前であれば更新を提案する:
 
 ```bash
-npx skills check
-npx skills update
+npx skills@1.10.1 check
+npx skills@1.10.1 update
 ```
 
 ## セットアップ

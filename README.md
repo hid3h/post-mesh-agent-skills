@@ -14,6 +14,17 @@ npx skills add hid3h/post-mesh-agent-skills
 
 特定のエージェントにだけ入れたいときは `-a` で指定します（例: `npx skills add hid3h/post-mesh-agent-skills -a claude-code`）。
 
+### Claude のプラグインとして使う
+
+このリポジトリは Claude のプラグインとしても使えます。プラグインには、このスキルと post mesh の MCP コネクタ（`https://post-mesh.com/api/mcp`）がまとめて入っています。Claude からは MCP コネクタを使うのがおすすめです。post mesh のアカウントでOAuthログインするので、APIキーを渡さずに投稿の作成・予約・一覧ができます。スキルの CLI（`scripts/post-mesh.js`）を使うときだけ、下の「セットアップ」のとおりAPIキーを設定します。
+
+Claude Code でローカルに試すときは、取得したリポジトリを指定して起動します（その起動中だけ読み込まれます）:
+
+```bash
+git clone https://github.com/hid3h/post-mesh-agent-skills.git
+claude --plugin-dir ./post-mesh-agent-skills
+```
+
 ### 手動インストール
 
 リポジトリを取得し、エージェントに手順書とCLIを参照させます（例: `skills/post-mesh/SKILL.md` を読ませ、`skills/post-mesh/scripts/post-mesh.js` を実行させる）:
@@ -75,6 +86,26 @@ ln -s "$(pwd)/post-mesh-agent-skills/skills/post-mesh" ~/.claude/skills/post-mes
 
 - Node.js 18以上
 - シェルコマンドを実行できるAIエージェント（[Claude Code](https://claude.ai/claude-code)、Codex、openclaw、Hermes Agent など）。スキル形式に未対応のエージェントでも `scripts/post-mesh.js` を直接呼び出せます。
+
+## 通信と保存するデータ
+
+### MCP コネクタ
+
+- 接続先は `https://post-mesh.com/api/mcp` だけです。認証は post mesh のOAuth（`https://post-mesh.com/.well-known/oauth-protected-resource` などの認可・メタデータの取得を含む）です
+- 投稿の本文・メディア・予約日時などを post mesh に送り、連携アカウントや投稿の状態を受け取ります
+- post mesh は、ユーザーが選んだ SNS（YouTube、TikTok、Instagram、X、Threads、Facebook）に投稿を配信します
+
+### CLI（`scripts/post-mesh.js`）
+
+- リクエストは post mesh のAPI（`https://post-mesh.com/api/v1`）に送ります。APIキー、投稿の本文と設定、アップロードするファイルの名前・サイズ・種類を送り、連携アカウント、投稿の詳細、配信の状態を受け取ります
+- 画像・動画のファイル本体は、APIが返す署名付きURL（Google Cloud Storage、`https://storage.googleapis.com/`）に送ります。このリクエストにAPIキーは付けません
+- APIキーは、環境変数 `POST_MESH_API_KEY`、コマンドを実行したフォルダの `.post-mesh/config.json`、`~/.config/post-mesh/config.json` の順に探して、最初に見つかったものを使います。キーは post mesh のAPIにだけ送ります
+- `setup` はキーを平文のJSONで保存してから、キーが有効かを確かめます。保存先は、`--global` を付けると `~/.config/post-mesh/config.json`、付けないとコマンドを実行したフォルダの `.post-mesh/config.json` です。既存の設定は上書きし、キーが無効でもファイルは残ります。フォルダに保存するときは、そのフォルダに `.gitignore` があれば `.post-mesh/` を追記します。保存したファイルは自動では消えないので、不要になったら削除してください
+- 長い本文を投稿するとき、スキルの手順では一時ファイル `/tmp/post-data.json` に投稿内容を書き出します
+
+### post mesh 側での保存
+
+投稿内容やメディアは、post mesh のサービスを使っている間保存され、問い合わせで削除を依頼できます。詳しくは [プライバシーポリシー](https://post-mesh.com/privacy) と [利用規約](https://post-mesh.com/terms) をご覧ください。
 
 ## リンク
 

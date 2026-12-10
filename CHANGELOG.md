@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-10
+
+### Claudeのプラグインとして使えるようにした
+
+- `.claude-plugin/plugin.json` を追加。このスキルと post mesh のMCPコネクタ（`https://post-mesh.com/api/mcp`）を1つのプラグインにまとめた
+- README に、プラグインとしての入れ方と、通信先・保存するデータの説明を追加
+- SKILL.md の更新確認コマンドを `npx skills@1.10.1` に固定（プラグインの審査で、バージョン未固定の `npx` はブロック対象のため）
+- 開発ガイダンスの `CLAUDE.md` を `.claude/CLAUDE.md` に移動（プラグイン直下の `CLAUDE.md` は検証で警告になるため）
+
 ## 2026-10-05
 
 ### 下書きに予約日時を付けられるようになったことを反映
