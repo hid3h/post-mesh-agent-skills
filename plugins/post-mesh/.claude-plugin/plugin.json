@@ -1,7 +1,7 @@
 {
   "name": "post-mesh",
   "displayName": "post mesh",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Schedule and publish to YouTube, TikTok, Instagram, X, Threads & Facebook from Claude. Bundles the post mesh MCP connector and a skill that guides safe posting. Japanese-language SaaS.",
   "author": {
     "name": "post mesh",

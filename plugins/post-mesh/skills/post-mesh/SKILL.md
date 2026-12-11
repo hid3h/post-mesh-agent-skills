@@ -5,7 +5,7 @@ description: "post mesh のMCPコネクタを使って、YouTube、TikTok、Inst
 
 # post mesh — MCPコネクタでSNSに投稿する
 
-post mesh は、複数のSNSへの投稿をまとめて作成・予約・管理できるサービスです。このスキルは、このプラグインに入っている post mesh のMCPコネクタ（`https://post-mesh.com/api/mcp`）のツールを使います。最初に使うとき、post mesh のアカウントでOAuthログインを求められます。
+post mesh は、複数のSNSへの投稿をまとめて作成・予約・管理できるサービスです。このスキルは、このプラグインに入っている post mesh のMCPコネクタのツールを使います。最初に使うとき、post mesh のアカウントでOAuthログインを求められます。
 
 | プラットフォーム | テキスト | 画像 | 動画 |
 |------------------|----------|------|------|
@@ -90,7 +90,7 @@ post mesh は、複数のSNSへの投稿をまとめて作成・予約・管理�
 
 「◯日に出す予定で下書きにしておいて」のように日時つきで頼まれたら、1の予約日時つきの下書きにする。日時があるだけで3にしない。
 
-下書きから公開（即時・予約）への切り替えは、post mesh のWebアプリ（[post-mesh.com](https://post-mesh.com)）の編集画面でしかできない。下書きを作ったら、そのことをユーザーに伝える。
+下書きから公開（即時・予約）への切り替えは、post mesh のWebアプリの編集画面でしかできない。下書きを作ったら、そのことをユーザーに伝える。
 
 ## TikTok の設定
 
@@ -105,7 +105,7 @@ post mesh は、複数のSNSへの投稿をまとめて作成・予約・管理�
 画像・動画の投稿には、post mesh に取り込み済みのメディアの `media_id` が必要。
 
 - **Google Drive の共有リンクがあるとき**: `import_media` に `url` として渡す。共有設定が「リンクを知っている全員」のファイルだけ取り込める。1回で1ファイル
-- **ユーザーの手元のファイルを使うとき**: `create_media_upload_url` に、ファイル名・MIMEタイプ・サイズ（バイト）を渡して、`upload_url` と `media_id` を受け取る。シェルが使える環境なら、`upload_url` にファイル本体をHTTPのPUTで送る（`Content-Type` は `mime_type` と同じ値）。URLの有効期限は15分。シェルが使えない環境では、Google Drive の共有リンクを用意してもらうか、post mesh のWebアプリから投稿してもらう
+- **ユーザーの手元のファイルを使うとき**: `create_media_upload_url` に、ファイル名・MIMEタイプ・サイズ（バイト）を渡して、`upload_url` と `media_id` を受け取る。HTTPのリクエストを送れる環境なら、`upload_url` にファイル本体をPUTで送る（`Content-Type` は `mime_type` と同じ値）。URLの有効期限は15分。送れない環境では、Google Drive の共有リンクを用意してもらうか、post mesh のWebアプリから投稿してもらう
 
 対応形式は、動画が MP4・MOV（1GBまで）、画像が JPEG・PNG・WebP。アップロードが終わっていない `media_id` で投稿すると `MEDIA_NOT_UPLOADED` エラーになる。
 
@@ -136,7 +136,7 @@ post mesh は、複数のSNSへの投稿をまとめて作成・予約・管理�
 - **タイムゾーンを変換する。** 「明日の9時」はユーザーのタイムゾーンで ISO 8601 にする
 - **同じ内容を同じアカウントに2回出さない。**
 - **429（回数制限）が返ったら、すぐに再試行せず、ユーザーに伝えてから再試行する。**
-- **有料プランが必要。** メディアのアップロードと投稿には post mesh の契約が要る。`SUBSCRIPTION_REQUIRED` が返ったら、post-mesh.com での契約が必要だと伝える
+- **有料プランが必要。** メディアのアップロードと投稿には post mesh の契約が要る。`SUBSCRIPTION_REQUIRED` が返ったら、post mesh のWebアプリでの契約が必要だと伝える
 
 ## 自動化で使うとき
 

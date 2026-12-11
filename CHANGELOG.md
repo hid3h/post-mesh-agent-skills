@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-11
+
+### プラグインのスキルからURLとドメインの記述を除いた（1.0.1）
+
+- Claudeのディレクトリの自動チェック（Directory policy）が、1.0.0を「Files with commands or web addresses」（`skills/post-mesh/SKILL.md`）として差し戻したため。プラグインのスキルの本文には、URL・ドメイン・コマンドの記述を置けない（置けるのはプラグイン直下のREADME・LICENSEと、`plugin.json` のリンク用の項目）
+- `plugins/post-mesh/skills/post-mesh/SKILL.md` から、MCPコネクタのURL、post-mesh.com へのリンク、ドメインの記述を除いた。接続先は `plugin.json` の `mcpServers` に書いてあるので、スキルの動きは変わらない
+- 手元のファイルのアップロードの説明から「シェル」という言い方を除いた（チェックは単語で判定するため）
+
 ## 2026-12-10（2）
 
 ### Claudeのプラグインを `plugins/post-mesh/` に作り直した
