@@ -1,7 +1,7 @@
 {
   "name": "post-mesh",
   "displayName": "post mesh",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "ClaudeからYouTube・TikTok・Instagram・X・Threads・Facebookに投稿・予約投稿できます。ポストメッシュのMCPコネクタと、投稿先と内容を確かめてから安全に投稿するための手順（スキル）が入っています。",
   "author": {
     "name": "post mesh",

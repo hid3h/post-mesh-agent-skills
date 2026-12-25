@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25（2）
+
+### プラグインのREADMEからコードの枠とURLを除いた（1.0.6）
+
+- 1.0.5が「Text changed in a plugin with commands」（README.mdのコードブロック）で不可になったため。コードブロックやURLなどがあるプラグインは、文章を変えると自動審査で受け付けられない
+- 頼み方の例はかぎかっこの箇条書きにし、URLは言葉での説明に替えた。リンクは `plugin.json` の `homepage`・`documentationUrl`・`privacyPolicyUrl`・`termsOfServiceUrl` に残っている
+
 ## 2026-12-25
 
 ### ディレクトリの自動審査に落ちた3つの理由を直した（1.0.5）
