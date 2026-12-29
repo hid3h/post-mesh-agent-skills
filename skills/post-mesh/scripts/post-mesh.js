@@ -22,6 +22,19 @@ function getLocalConfigPath() {
   return path.join(process.cwd(), CONFIG_DIR_NAME, CONFIG_FILE_NAME);
 }
 
+// The config file holds the API key. Keep it readable by its owner only, and keep a local
+// config out of git with a .gitignore inside its own directory: that works even when the
+// project has no .gitignore, or when the current directory is not the repository root.
+function protectConfig(configPath, scope) {
+  const configDir = path.dirname(configPath);
+  fs.chmodSync(configDir, 0o700);
+  if (fs.existsSync(configPath)) fs.chmodSync(configPath, 0o600);
+  if (scope === "local") {
+    const gitignorePath = path.join(configDir, ".gitignore");
+    if (!fs.existsSync(gitignorePath)) fs.writeFileSync(gitignorePath, "*\n");
+  }
+}
+
 function loadConfig() {
   // Priority: env var > local config > global config
   const envKey = process.env[ENV_VAR];
@@ -32,6 +45,10 @@ function loadConfig() {
     ["global", getGlobalConfigPath()],
   ]) {
     if (fs.existsSync(configPath)) {
+      // Config files written by earlier versions were world-readable and could be committed
+      try {
+        protectConfig(configPath, label);
+      } catch {}
       try {
         const config = JSON.parse(fs.readFileSync(configPath, "utf-8"));
         if (config.apiKey)
@@ -124,21 +141,10 @@ async function cmdSetup(args) {
 
   const scope = args.includes("--global") ? "global" : "local";
   const configPath = scope === "global" ? getGlobalConfigPath() : getLocalConfigPath();
-  const configDir = path.dirname(configPath);
-  if (!fs.existsSync(configDir)) fs.mkdirSync(configDir, { recursive: true });
-
-  // Add to .gitignore for local config
-  if (scope === "local") {
-    const gitignorePath = path.join(process.cwd(), ".gitignore");
-    if (fs.existsSync(gitignorePath)) {
-      const content = fs.readFileSync(gitignorePath, "utf-8");
-      if (!content.includes(CONFIG_DIR_NAME)) {
-        fs.appendFileSync(gitignorePath, `\n${CONFIG_DIR_NAME}/\n`);
-      }
-    }
-  }
-
-  fs.writeFileSync(configPath, JSON.stringify({ apiKey }, null, 2));
+  fs.mkdirSync(path.dirname(configPath), { recursive: true, mode: 0o700 });
+  // Before writing the key, so that a file left by an earlier version is never readable by others with the new key in it
+  protectConfig(configPath, scope);
+  fs.writeFileSync(configPath, JSON.stringify({ apiKey }, null, 2), { mode: 0o600 });
 
   // Verify the key
   const result = await request("GET", "/connections", apiKey);
