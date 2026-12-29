@@ -22,6 +22,23 @@ function getLocalConfigPath() {
   return path.join(process.cwd(), CONFIG_DIR_NAME, CONFIG_FILE_NAME);
 }
 
+// The config file holds the API key. Keep a local config out of git with a .gitignore inside
+// its own directory (that works even when the project has no .gitignore, or when the current
+// directory is not the repository root), and keep the file readable by its owner only.
+function protectConfig(configPath, scope) {
+  const configDir = path.dirname(configPath);
+  if (scope === "local") {
+    const gitignorePath = path.join(configDir, ".gitignore");
+    if (!fs.existsSync(gitignorePath)) fs.writeFileSync(gitignorePath, "*\n");
+  }
+  for (const [target, mode] of [
+    [configDir, 0o700],
+    [configPath, 0o600],
+  ]) {
+    if (fs.existsSync(target) && fs.statSync(target).mode & 0o077) fs.chmodSync(target, mode);
+  }
+}
+
 function loadConfig() {
   // Priority: env var > local config > global config
   const envKey = process.env[ENV_VAR];
@@ -32,6 +49,10 @@ function loadConfig() {
     ["global", getGlobalConfigPath()],
   ]) {
     if (fs.existsSync(configPath)) {
+      // Config files written by earlier versions were world-readable and could be committed
+      try {
+        protectConfig(configPath, label);
+      } catch {}
       try {
         const config = JSON.parse(fs.readFileSync(configPath, "utf-8"));
         if (config.apiKey)
@@ -124,10 +145,10 @@ async function cmdSetup(args) {
 
   const scope = args.includes("--global") ? "global" : "local";
   const configPath = scope === "global" ? getGlobalConfigPath() : getLocalConfigPath();
-  const configDir = path.dirname(configPath);
-  if (!fs.existsSync(configDir)) fs.mkdirSync(configDir, { recursive: true });
+  fs.mkdirSync(path.dirname(configPath), { recursive: true, mode: 0o700 });
 
-  // Add to .gitignore for local config
+  // Tools that read only the project's .gitignore (gcloud's source upload, for one) do not
+  // see the .gitignore inside the config directory
   if (scope === "local") {
     const gitignorePath = path.join(process.cwd(), ".gitignore");
     if (fs.existsSync(gitignorePath)) {
@@ -138,7 +159,9 @@ async function cmdSetup(args) {
     }
   }
 
-  fs.writeFileSync(configPath, JSON.stringify({ apiKey }, null, 2));
+  // Before the key is written, so that a file left by an earlier version is closed to others first
+  protectConfig(configPath, scope);
+  fs.writeFileSync(configPath, JSON.stringify({ apiKey }, null, 2), { mode: 0o600 });
 
   // Verify the key
   const result = await request("GET", "/connections", apiKey);

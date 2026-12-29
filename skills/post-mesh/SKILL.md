@@ -5,7 +5,7 @@ description: >
   投稿を作成・予約・管理する。SNSへの投稿、予約投稿、マルチプラットフォーム同時投稿、
   「post mesh」、クロスポスト、同時投稿などのキーワードが含まれる場合にこのスキルを使用する。
   テキスト投稿、画像投稿、動画投稿、メディアアップロード、予約投稿、投稿ステータス確認に対応。
-last-updated: 2026-12-10
+last-updated: 2026-12-29
 allowed-tools: Bash(./scripts/post-mesh.js:*)
 ---
 
@@ -59,6 +59,8 @@ npx skills@1.10.1 update
 ```
 
 `--global` を指定すると `~/.config/post-mesh/config.json` に保存されます（推奨）。指定しない場合はカレントディレクトリの `.post-mesh/config.json` に保存されます。
+
+どちらのファイルも、macOS・Linuxでは保存したユーザーだけが読める権限にします。カレントディレクトリに保存したときは `.post-mesh/` の中に `.gitignore` を置くので、git には入りません。
 
 環境変数 `POST_MESH_API_KEY` でも設定できます。
 
