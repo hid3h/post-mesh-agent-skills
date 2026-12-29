@@ -96,7 +96,7 @@ ln -s "$(pwd)/post-mesh-agent-skills/skills/post-mesh" ~/.claude/skills/post-mes
 - リクエストは post mesh のAPI（`https://post-mesh.com/api/v1`）に送ります。APIキー、投稿の本文と設定、アップロードするファイルの名前・サイズ・種類を送り、連携アカウント、投稿の詳細、配信の状態を受け取ります
 - 画像・動画のファイル本体は、APIが返す署名付きURL（Google Cloud Storage、`https://storage.googleapis.com/`）に送ります。このリクエストにAPIキーは付けません
 - APIキーは、環境変数 `POST_MESH_API_KEY`、コマンドを実行したフォルダの `.post-mesh/config.json`、`~/.config/post-mesh/config.json` の順に探して、最初に見つかったものを使います。キーは post mesh のAPIにだけ送ります
-- `setup` はキーを平文のJSONで保存してから、キーが有効かを確かめます。保存先は、`--global` を付けると `~/.config/post-mesh/config.json`、付けないとコマンドを実行したフォルダの `.post-mesh/config.json` です。既存の設定は上書きし、キーが無効でもファイルは残ります。保存したフォルダとファイルは、保存したユーザーだけが読める権限（700と600）にします。フォルダに保存するときは、`.post-mesh/` の中に `.gitignore`（中身は `*`）を置いて、git に入らないようにします。前の版で保存したファイルも、コマンドがその設定を読んだときに同じ形に直します。保存したファイルは自動では消えないので、不要になったら削除してください
+- `setup` はキーを平文のJSONで保存してから、キーが有効かを確かめます。保存先は、`--global` を付けると `~/.config/post-mesh/config.json`、付けないとコマンドを実行したフォルダの `.post-mesh/config.json` です。既存の設定は上書きし、キーが無効でもファイルは残ります。保存したフォルダとファイルは、macOS・Linuxでは保存したユーザーだけが読める権限（700と600）にします。フォルダに保存するときは、`.post-mesh/` の中に `.gitignore`（中身は `*`）を置いて、git に入らないようにします。そのフォルダに `.gitignore` があれば、そこにも `.post-mesh/` を追記します。前の版で保存したファイルも、コマンドがその設定を読んだときに、権限と中の `.gitignore` を同じ形に直します。保存したファイルは自動では消えないので、不要になったら削除してください
 - 長い本文を投稿するとき、スキルの手順では一時ファイル `/tmp/post-data.json` に投稿内容を書き出します
 
 ### post mesh 側での保存

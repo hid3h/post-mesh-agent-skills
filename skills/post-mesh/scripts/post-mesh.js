@@ -22,16 +22,20 @@ function getLocalConfigPath() {
   return path.join(process.cwd(), CONFIG_DIR_NAME, CONFIG_FILE_NAME);
 }
 
-// The config file holds the API key. Keep it readable by its owner only, and keep a local
-// config out of git with a .gitignore inside its own directory: that works even when the
-// project has no .gitignore, or when the current directory is not the repository root.
+// The config file holds the API key. Keep a local config out of git with a .gitignore inside
+// its own directory (that works even when the project has no .gitignore, or when the current
+// directory is not the repository root), and keep the file readable by its owner only.
 function protectConfig(configPath, scope) {
   const configDir = path.dirname(configPath);
-  fs.chmodSync(configDir, 0o700);
-  if (fs.existsSync(configPath)) fs.chmodSync(configPath, 0o600);
   if (scope === "local") {
     const gitignorePath = path.join(configDir, ".gitignore");
     if (!fs.existsSync(gitignorePath)) fs.writeFileSync(gitignorePath, "*\n");
+  }
+  for (const [target, mode] of [
+    [configDir, 0o700],
+    [configPath, 0o600],
+  ]) {
+    if (fs.existsSync(target) && fs.statSync(target).mode & 0o077) fs.chmodSync(target, mode);
   }
 }
 
@@ -142,7 +146,20 @@ async function cmdSetup(args) {
   const scope = args.includes("--global") ? "global" : "local";
   const configPath = scope === "global" ? getGlobalConfigPath() : getLocalConfigPath();
   fs.mkdirSync(path.dirname(configPath), { recursive: true, mode: 0o700 });
-  // Before writing the key, so that a file left by an earlier version is never readable by others with the new key in it
+
+  // Tools that read only the project's .gitignore (gcloud's source upload, for one) do not
+  // see the .gitignore inside the config directory
+  if (scope === "local") {
+    const gitignorePath = path.join(process.cwd(), ".gitignore");
+    if (fs.existsSync(gitignorePath)) {
+      const content = fs.readFileSync(gitignorePath, "utf-8");
+      if (!content.includes(CONFIG_DIR_NAME)) {
+        fs.appendFileSync(gitignorePath, `\n${CONFIG_DIR_NAME}/\n`);
+      }
+    }
+  }
+
+  // Before the key is written, so that a file left by an earlier version is closed to others first
   protectConfig(configPath, scope);
   fs.writeFileSync(configPath, JSON.stringify({ apiKey }, null, 2), { mode: 0o600 });
 

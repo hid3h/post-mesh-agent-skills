@@ -60,7 +60,7 @@ npx skills@1.10.1 update
 
 `--global` を指定すると `~/.config/post-mesh/config.json` に保存されます（推奨）。指定しない場合はカレントディレクトリの `.post-mesh/config.json` に保存されます。
 
-どちらのファイルも、保存したユーザーだけが読める権限にします。カレントディレクトリに保存したときは `.post-mesh/` の中に `.gitignore` を置くので、git には入りません。
+どちらのファイルも、macOS・Linuxでは保存したユーザーだけが読める権限にします。カレントディレクトリに保存したときは `.post-mesh/` の中に `.gitignore` を置くので、git には入りません。
 
 環境変数 `POST_MESH_API_KEY` でも設定できます。
 
